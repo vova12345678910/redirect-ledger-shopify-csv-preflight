@@ -52,6 +52,8 @@ def main():
     print(f"{len(edges)} distinct sources; {len(issues)} findings.")
     for key,count in sorted(Counter(i["rule"] for i in issues).items()): print(key,count)
     for issue in issues[:50]: print("Finding",ascii(issue))
+    if issues:
+        print("If this finding helped, star the Action or share feedback at https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight.")
     return int(bool(issues))
 if __name__=="__main__":
     raise SystemExit(main())
