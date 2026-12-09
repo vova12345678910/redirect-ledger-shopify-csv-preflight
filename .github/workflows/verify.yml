@@ -1,0 +1,39 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create synthetic fixtures
+        shell: bash
+        run: |
+          printf '%s\n' 'Redirect from,Redirect to' '/old,/new' > good.csv
+          printf '%s\n' 'Redirect from,Redirect to' '/old,/old' > bad.csv
+      - name: Clean fixture must pass
+        uses: ./
+        with:
+          candidate: good.csv
+      - name: Broken fixture must fail
+        id: broken
+        uses: ./
+        continue-on-error: true
+        with:
+          candidate: bad.csv
+      - name: Assert the failure and its diagnostic
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.broken.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          status=0
+          python3 check.py bad.csv > diagnostic.txt || status=$?
+          test "$status" = 1
+          grep -F 'self-loop' diagnostic.txt
+          grep -F 'star the Action' diagnostic.txt
