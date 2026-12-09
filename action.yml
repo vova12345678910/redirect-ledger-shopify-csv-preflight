@@ -1,0 +1,17 @@
+name: Redirect Ledger Shopify CSV Preflight
+description: Check Shopify URL redirect CSVs for conflicting sources, malformed paths and self-loops.
+branding:
+  icon: corner-up-right
+  color: blue
+inputs:
+  candidate:
+    description: Path to a UTF-8 redirect CSV in the checked-out workspace.
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CANDIDATE: ${{ inputs.candidate }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: python3 "$ACTION_DIR/check.py" -- "$CANDIDATE"
