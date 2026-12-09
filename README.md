@@ -9,7 +9,7 @@ Catch duplicate and conflicting source rows, obvious reserved paths, malformed d
 Run `python3 check.py redirects.csv`. The exit status is 0 for a clean input, 1 for findings and 2 for input errors. After checkout, run this Action in your workflow.
 
 ```yaml
-- uses: vova12345678910/redirect-ledger-shopify-csv-preflight@255432e85ccbc914b78286c5ec91292928a516bf
+- uses: vova12345678910/redirect-ledger-shopify-csv-preflight@85e9234a34b222b09eb24198905c3f07694d5b05
   with:
     candidate: redirects.csv
 ```
