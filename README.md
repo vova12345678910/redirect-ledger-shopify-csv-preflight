@@ -1,5 +1,8 @@
 # Redirect Ledger Shopify CSV Preflight
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight/blob/main/LICENSE)
+Free checker and CLI under MIT. Paid downloads are licensed separately.
+
 Catch a self-loop before importing redirects. The free Action checks one Shopify CSV offline for conflicting sources and malformed paths.
 
 **[Try the browser demo](https://developer-release-checks.peakedart9.chatgpt.site/#redirect) · [Buy Redirect Ledger Agency for $49 once](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99)**
