@@ -36,4 +36,4 @@ jobs:
           python3 check.py bad.csv > diagnostic.txt || status=$?
           test "$status" = 1
           grep -F 'self-loop' diagnostic.txt
-          grep -F 'star the Action' diagnostic.txt
+          grep -F 'https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight' diagnostic.txt
