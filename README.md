@@ -1,11 +1,16 @@
 # Redirect Ledger Shopify CSV Preflight
 
+<!-- studio-checkout -->
+[![Buy Studio Edition ($49) — Instant Download](https://img.shields.io/badge/Buy%20Studio%20Edition%20%C2%B7%20%2449-Instant%20Download-086149?style=for-the-badge)](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99)
+
+**Redirect Ledger Agency** · Before migration, trace redirect loops and missing routes without checking URLs one by one. [Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/#redirect)
+<!-- /studio-checkout -->
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight/blob/main/LICENSE)
 Free checker and CLI under MIT. Paid downloads are licensed separately.
 
 Catch a self-loop before importing redirects. The free Action checks one Shopify CSV offline for conflicting sources and malformed paths.
 
-**[Try the browser demo](https://developer-release-checks.peakedart9.chatgpt.site/#redirect) · [Buy Redirect Ledger Agency for $49 once](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99)**
 
 **Paid edition** — Trace multi-hop cycles and chains, check historical coverage and export CSV, JSON and HTML.
 
