@@ -1,9 +1,9 @@
 # Redirect Ledger Shopify CSV Preflight
 
 <!-- studio-checkout -->
-[![Buy Studio Edition ($49) — Instant Download](https://img.shields.io/badge/Buy%20Studio%20Edition%20%C2%B7%20%2449-Instant%20Download-086149?style=for-the-badge)](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99)
+[![$19 Instant Unlock · Studio Edition](https://img.shields.io/badge/Studio%20Edition-%2419%20Instant%20Unlock-086149?style=for-the-badge)](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99)
 
-**Redirect Ledger Agency** · Before migration, trace redirect loops and missing routes without checking URLs one by one. [Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/#redirect)
+**Redirect Ledger Studio** · Before migration, trace redirect loops and missing routes without checking URLs one by one. [Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/#redirect)
 <!-- /studio-checkout -->
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight/blob/main/LICENSE)
@@ -77,6 +77,6 @@ Run `python3 check.py redirects.csv`. The exit status is 0 for a clean input, 1 
 
 **Included sample guarantee.** With Python 3.9 or later, the four Agency example inventories report a cycle through `/cycle` and `/legacy` and an uncovered `/lost` path. The CLI exits 1 and writes HTML, CSV and JSON findings.
 
-[Redirect Ledger Agency — $49 perpetual agency license](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99) compares a proposal against an existing export, checks historical coverage, traces chains and cycles, and produces report files for client handoff.
+[Redirect Ledger Studio · $19 Instant Unlock](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99) compares a proposal against an existing export, checks historical coverage, traces chains and cycles, and produces report files for client handoff.
 
 [Shopify redirect requirements](https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect)
