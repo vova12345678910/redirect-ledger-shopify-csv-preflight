@@ -1,53 +1,40 @@
-# Redirect Ledger Shopify CSV Preflight
+# Redirect Ledger
 
-<!-- studio-checkout -->
-[![$19 Instant Unlock · Studio Edition](https://img.shields.io/badge/Studio%20Edition-%2419%20Instant%20Unlock-086149?style=for-the-badge)](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99)
+**Trace a Shopify redirect loop before migration.** Scan one redirect CSV for cycles, self-loops, duplicate sources, conflicting destinations and malformed paths.
 
-**Redirect Ledger Studio** · Before migration, trace redirect loops and missing routes without checking URLs one by one. [Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/#redirect)
-<!-- /studio-checkout -->
+[Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/#redirect) · [Run the CLI](#run-locally) · [Use the GitHub Action](#github-action)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight/blob/main/LICENSE)
-Free checker and CLI under MIT. Paid downloads are licensed separately.
-
-Catch a self-loop before importing redirects. The free Action checks one Shopify CSV offline for conflicting sources and malformed paths.
-
-
-**Paid edition** — Trace multi-hop cycles and chains, check historical coverage and export CSV, JSON and HTML.
-
-```text
-Before  [exit 1]  2 distinct sources; 1 findings.
-After   [exit 0]  2 distinct sources; 0 findings.
-```
-
-Change the destination of /old from /old to /new.
-
-**Median 29.91 ms · p95 32.13 ms** · First output line shown for each run. 40 local processes on macOS ARM64, Python 3.11.0, corrected fixture, one warm-up. Includes process startup. Nearest-rank p95 is the 38th sorted duration. These timings describe this small check only.
-
 [![Verify release fixtures](https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight/actions/workflows/verify.yml?query=branch%3Amain)
 
-## Reproduce the result
+## Run locally
 
-Run in a fresh clone using Bash. The example creates or replaces the named fixture files. The first check intentionally exits 1.
+The CLI and Action are free under MIT. Use Python 3.9+ with no additional packages. The example deliberately exits 1. Your files stay on the machine running the check.
 
 ```bash
-printf '%s' 'Redirect from,Redirect to
-/old,/old
-/help,/support
-' > redirects.csv
-python3 check.py redirects.csv
-printf '%s' 'Redirect from,Redirect to
-/old,/new
-/help,/support
-' > redirects.csv
-python3 check.py redirects.csv
+git clone --depth 1 https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight.git
+cd redirect-ledger-shopify-csv-preflight
+python3 check.py examples/redirects.csv
 ```
 
-## Run the free check in CI
+```text
+3 distinct sources; 1 findings.
+cycle 1
+Finding {'line': 3, 'source': '/new', 'target': '/sale', 'rule': 'cycle', 'action': 'Break the loop across CSV lines 3, 4'}
+```
 
-Save as `.github/workflows/release-check.yml`. Commit your input files or adjust the paths to your own checked-out data.
+Lines 3 and 4 send shoppers between /new and /sale. Point /sale at /final to break the loop.
+
+## Input and limits
+
+Use `Redirect from` and `Redirect to` columns. Sources must be bare root-relative paths. Cycle detection follows local paths and strips destination queries and fragments. External destinations end a walk. This check makes no HTTP requests and cannot tell which store routes are live.
+
+## GitHub Action
+
+Replace the failing example paths with your own checked-in files. This example follows main. Pin a reviewed commit SHA for reproducible runs.
 
 ```yaml
-name: Release check
+name: Redirect Ledger
 on: [pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -56,27 +43,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: vova12345678910/redirect-ledger-shopify-csv-preflight@7dbe4aeaac8e4b98e8744809374d1af88f8f7787
+      - uses: vova12345678910/redirect-ledger-shopify-csv-preflight@main
         with:
-          candidate: 'redirects.csv'
+          candidate: examples/redirects.csv
 ```
 
-## What the paid report adds
+Exit 0 means the check passed. Exit 1 flags a finding. Exit 2 indicates an input or configuration error. Run the regression tests with `python3 -m unittest discover -s tests -v`.
 
-The paid example finds a cycle between /cycle and /legacy and an uncovered /lost path. A single-file self-loop test cannot detect that coverage gap.
+## Optional Studio edition
 
-**Illustrative cost calculation** — If 300 manual URL checks take 12 seconds each, that is one hour. At $60 per hour, reducing that to a 10-minute exception review saves $50.
+Check historical coverage against multiple inventories, trace chains and export CSV, HTML and JSON findings. [View a sample report](https://developer-release-checks.peakedart9.chatgpt.site/samples/redirect-example.html).
 
-## File format and limitations
-
-Catch duplicate and conflicting source rows, obvious reserved paths, malformed destinations and self-loops before importing a UTF-8 Shopify redirect CSV. Supply the headers `Redirect from,Redirect to`. A source should be a bare path such as /old-page. External destinations require http or https. Uses Python 3.9+ locally and never contacts a store.
-
-Run `python3 check.py redirects.csv`. The exit status is 0 for a clean input, 1 for findings and 2 for input errors. 
-
-[View the HTML report produced by the paid example](https://developer-release-checks.peakedart9.chatgpt.site/samples/redirect-example.html).
-
-**Included sample guarantee.** With Python 3.9 or later, the four Agency example inventories report a cycle through `/cycle` and `/legacy` and an uncovered `/lost` path. The CLI exits 1 and writes HTML, CSV and JSON findings.
-
-[Redirect Ledger Studio · $19 Instant Unlock](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99) compares a proposal against an existing export, checks historical coverage, traces chains and cycles, and produces report files for client handoff.
-
-[Shopify redirect requirements](https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect)
+<!-- studio-checkout -->
+[**Redirect Ledger Studio · $19 one-time download**](https://app.lava.top/products/3782ce7b-e88d-4e7e-b760-9c5189ac2c99)
+<!-- /studio-checkout -->

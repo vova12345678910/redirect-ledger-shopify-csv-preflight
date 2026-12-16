@@ -1,0 +1,4 @@
+Redirect from,Redirect to
+/archive,/new
+/new,/sale
+/sale,/new

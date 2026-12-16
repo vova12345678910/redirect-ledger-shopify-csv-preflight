@@ -1,5 +1,5 @@
 name: Redirect Ledger Shopify CSV Preflight
-description: "Check Shopify URL redirect CSVs for conflicting sources, malformed paths and self-loops."
+description: "Trace redirect cycles, conflicts and malformed paths in one Shopify CSV."
 branding:
   icon: corner-up-right
   color: blue

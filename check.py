@@ -20,7 +20,7 @@ def local(s):
     return s.startswith("/") and not s.startswith("//") and "\\" not in s and not any(ord(c)<32 or c==" " for c in s)
 
 def parse(path):
-    edges, issues = {}, []
+    edges, issues, lines = {}, [], {}
     for line,(source,target) in read(path,HEADERS):
         def flag(rule,action):
             issues.append(dict(line=line,source=source,target=target,rule=rule,action=action))
@@ -34,11 +34,30 @@ def parse(path):
         if source in edges:
             flag("duplicate" if target==edges[source] else "conflict","Keep one intended destination for this source.")
             continue
+        lines[source]=line
         edges[source]=target
         if source==urlsplit(target).path and local(target):
             flag("self-loop","Choose a different destination.")
         if source in ("/products","/collections","/collections/all","/collections/vendors","/collections/types") or source.startswith(("/apps","/application","/cart","/carts","/orders","/services","/shop","/a/","/community/","/tools/")):
             flag("reserved","Review Shopify's reserved-path restrictions.")
+    if not edges and not issues:
+        raise ValueError("No redirect rows")
+    # Walk each component once, ignoring query and fragment on local targets.
+    done = set()
+    for start in edges:
+        route, positions = [], {}
+        node = start
+        while node in edges and node not in done and node not in positions:
+            positions[node] = len(route)
+            route.append(node)
+            target = edges[node]
+            node = urlsplit(target).path if local(target) else None
+        if node in positions and len(route) - positions[node] > 1:
+            cycle = route[positions[node]:]
+            issues.append(dict(line=lines[node], source=node, target=edges[node], rule="cycle",
+                               action="Break the loop across CSV lines " +
+                               ", ".join(str(lines[x]) for x in cycle[:30])))
+        done.update(route)
     return edges,issues
 
 def main():
